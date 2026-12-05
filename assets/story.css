@@ -1,0 +1,73 @@
+/* Мини-аппы v2: стиль экспертных PDF-сторис (pdf5.py, образец «тариф lite»):
+   серебро с куполом, синяя и винная ткань, лаванда, плашки-подсветки, рукописные акценты, листок, записка на кнопке */
+:root{--ink:#1d1d1d;--muted:#666;--navy:#243866;--wine:#8a2433;--lav:#c8cfe4;--light:#f2f2f2;--chat:#4a76b8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--light);color:var(--ink);font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+section{min-height:86vh;min-height:min(86svh,860px);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 20px;gap:22px}
+.light{background:var(--light)} .lav{background:var(--lav)}
+.silver{background:radial-gradient(ellipse at 40% 30%,#fff 0%,#ededed 55%,#dcdcdc 100%)}
+.navy{background-color:var(--navy)} .wine{background-color:var(--wine)}
+.fabric{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
+.white{color:#fff}
+.t{font-size:19px;line-height:1.3;max-width:420px}
+.t.small{font-size:16px}
+.hl{background:#e4e6ef;color:var(--ink);padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.45}
+.hl.inv{background:#fff}
+.hl.big{font-size:40px;font-weight:800;letter-spacing:-1px;padding:0 8px;line-height:1.2}
+.plain{background:none;color:inherit}
+.sub{font-size:15px;opacity:.85}
+.cap{font-size:30px;font-weight:600;line-height:1.08;letter-spacing:-.3px;text-transform:uppercase}
+.script{font-family:"Snell Roundhand","Apple Chancery","Pinyon Script",cursive;font-style:normal;font-weight:400}
+.script.mid{font-size:38px;color:#3a3a3a;margin-top:-26px}
+.src{font-size:13px;color:#777}
+/* обложка */
+.dome{position:absolute;width:92%;height:46%;left:4%;top:7%;border-radius:50% 50% 8% 8%/90% 90% 10% 10%;background:linear-gradient(160deg,#fafafa 0%,#cfcfcf 45%,#f4f4f4 60%,#a9a9a9 100%);filter:blur(2px);opacity:.85}
+.dome-shine{position:absolute;width:28%;height:26%;left:26%;top:14%;border-radius:50%;background:radial-gradient(#fff,transparent 70%);opacity:.9}
+.cov{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:min(22svh,190px)}
+.ava{width:120px;height:120px;border-radius:50%;background:#fff center/cover;border:4px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.15);display:grid;place-items:center;font-weight:800;font-size:34px;color:#3a3a3a}
+.foryou{font-size:48px;color:#333;margin-bottom:-18px}
+.title{font-size:44px;font-weight:800;letter-spacing:-1.5px;line-height:1.02}
+.pill{background:#e2e2e2;border-radius:12px;padding:8px 18px;font-size:16px}
+.scroll{position:absolute;bottom:22px;left:0;right:0;font-size:13px;color:#888;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+/* видео в «конверте» */
+.env{width:100%;max-width:560px;background:#f4f4f2;padding:10px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.player{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.player #yt,.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.soon{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:#e9e9e7;color:#555;font-size:15px}
+.prog{width:100%;max-width:560px;display:flex;flex-direction:column;gap:8px}
+.bar{height:5px;background:rgba(255,255,255,.2)}
+.bar span{display:block;height:100%;width:0;background:#fff;transition:width .4s}
+.prog small{font-size:13px;color:rgba(255,255,255,.8)}
+/* листок с цифрами */
+.sheet{background:#fff;width:100%;max-width:360px;padding:20px 22px;box-shadow:0 10px 24px rgba(0,0,0,.12);text-align:left;display:flex;flex-direction:column;gap:10px;outline:14px solid rgba(0,0,0,.06)}
+.tilt-l{transform:rotate(-1.5deg)}
+.nrow{border-bottom:1px solid #e3e3e3;padding-bottom:9px}
+.nrow:last-child{border:0;padding:0}
+.nrow b{display:block;font-size:28px;font-weight:800;letter-spacing:-.8px;line-height:1.05}
+.nrow span{font-size:14px;color:#666}
+/* записка на кнопке + чат-список */
+.note{background:#fff;width:82%;max-width:300px;padding:22px 18px;font-size:20px;line-height:1.2;position:relative;transform:rotate(-2deg);box-shadow:0 8px 18px rgba(0,0,0,.12);outline:12px solid rgba(0,0,0,.05)}
+.pin{position:absolute;top:-12px;right:24px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ef6b6b,#a01f1f)}
+.list{background:#fff;width:100%;max-width:380px;box-shadow:0 8px 18px rgba(0,0,0,.12);text-align:left;outline:12px solid rgba(0,0,0,.06)}
+.chat{display:flex;gap:12px;align-items:flex-start;padding:14px 14px;border-bottom:1px solid #eee}
+.chat:last-child{border:0}
+.chat:first-child{background:var(--chat);color:#fff}
+.chat:first-child span{color:#e6ecf7}
+.dot{min-width:26px;height:26px;border-radius:50%;background:#e9edf5;color:var(--chat);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.chat b{display:block;font-size:16px}
+.chat span{font-size:14px;color:#666;line-height:1.3}
+/* призыв */
+.price{font-size:64px;font-weight:800;color:#fff;letter-spacing:-2px;line-height:1}
+.tagbtn{display:inline-block;background:#fff;color:#111;font:700 18px/1 inherit;font-family:inherit;padding:16px 26px;border-radius:8px;border:0;cursor:pointer}
+.tagbtn:active{transform:scale(.97)}
+.locked{font-size:15px;color:rgba(255,255,255,.75);border:1px dashed rgba(255,255,255,.5);padding:12px 18px;border-radius:8px}
+body:not(.open) .unlock{display:none}
+body.open .locked{display:none}
+.sign{position:absolute;bottom:22px;color:#fff;opacity:.8;font-size:14px}
+/* липкая кнопка после досмотра */
+.dock{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(138,36,51,.95) 35%);display:none;text-align:center;z-index:9}
+body.open .dock{display:block}
+.dock .tagbtn{width:100%;max-width:420px}
+@media (prefers-reduced-motion:reduce){.scroll{animation:none}.bar span{transition:none}}
+section>*{max-width:100%}.t{max-width:min(420px,100%)}
