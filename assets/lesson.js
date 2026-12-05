@@ -47,6 +47,11 @@
   [].forEach.call(document.querySelectorAll("[data-watch]"), function(b){ b.addEventListener("click", function(){
     document.getElementById("player").scrollIntoView({behavior:"smooth", block:"center"}); if (vid && vid.paused) vid.play() }) });
 
+  // нижняя кнопка, когда кнопка под плеером ушла из виду
+  var ctaEl = document.getElementById("cta");
+  if (ctaEl && "IntersectionObserver" in window) new IntersectionObserver(function(e){
+    B.classList.toggle("cta-off", !e[0].isIntersecting) }).observe(ctaEl);
+
   // плеер
   var box = document.getElementById("player"), vid = null;
   function fmt(t){ t = Math.max(0, Math.floor(t||0)); return Math.floor(t/60) + ":" + ("0"+t%60).slice(-2) }
