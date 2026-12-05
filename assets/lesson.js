@@ -11,14 +11,13 @@
   if (!st.first){ st.first = Date.now(); save() }
   var max = st.max || 0;
 
-  if (tg){ tg.ready(); tg.expand(); try{ tg.setHeaderColor("#0A6CFF"); tg.setBackgroundColor("#3f97ff") }catch(e){} }
+  if (tg){ tg.ready(); tg.expand(); try{ tg.setHeaderColor("#0b3b8c"); tg.setBackgroundColor("#134fb0") }catch(e){} }
 
   // таймер доступа
   var end = st.first + (L.hours || 24) * 3600e3, tEl = document.getElementById("left");
   function tick(){
     var ms = end - Date.now();
-    if (ms <= 0 && max < L.offerAt){ B.classList.add("expired"); try{ vid && vid.pause() }catch(e){} return }
-    if (ms <= 0){ tEl.parentNode.style.display = "none"; return }
+    if (ms <= 0){ B.classList.add("expired"); try{ vid && vid.pause() }catch(e){} return }
     var s = Math.floor(ms/1000), h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
     tEl.textContent = [h,m,x].map(function(n){ return (n<10?"0":"")+n }).join(":");
   }
