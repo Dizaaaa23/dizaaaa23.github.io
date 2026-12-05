@@ -11,7 +11,7 @@
   if (!st.first){ st.first = Date.now(); save() }
   var max = st.max || 0;
 
-  if (tg){ tg.ready(); tg.expand(); try{ tg.setHeaderColor("#e6f0ff"); tg.setBackgroundColor("#f7faff") }catch(e){} }
+  if (tg){ tg.ready(); tg.expand(); try{ tg.setHeaderColor("#0A6CFF"); tg.setBackgroundColor("#3f97ff") }catch(e){} }
 
   // таймер доступа
   var end = st.first + (L.hours || 24) * 3600e3, tEl = document.getElementById("left");
