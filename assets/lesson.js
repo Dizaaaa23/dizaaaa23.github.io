@@ -41,7 +41,7 @@
   if (/[?&]expired/.test(location.search)) B.classList.add("expired");
 
   // кнопки
-  function dm(){ var u = "https://t.me/" + L.dm + "?text=" + encodeURIComponent(L.word);
+  function dm(){ var u = "https://t.me/" + L.dm + "?text=" + encodeURIComponent(L.msg || L.word);
     if (tg && tg.openTelegramLink) tg.openTelegramLink(u); else location.href = u }
   [].forEach.call(document.querySelectorAll("[data-dm]"), function(b){ b.addEventListener("click", dm) });
   [].forEach.call(document.querySelectorAll("[data-watch]"), function(b){ b.addEventListener("click", function(){
