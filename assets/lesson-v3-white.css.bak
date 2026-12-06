@@ -1,0 +1,65 @@
+/* Мини-апп v3: формат как у урока Артёма (тег, заголовок, таймер доступа, свой плеер, «позволит тебе», кнопка снизу),
+   но в светло-синей гамме Кирилла: небо + #0A84FF + Onest */
+:root{
+  --bg1:#e6f0ff; --bg2:#f7faff; --card:#ffffff; --ink:#0d2240; --muted:#5b6b82; --line:#d7e3f5;
+  --accent:#0A84FF; --accent-2:#5bb0ff; --timer-bg:#ffe9d6; --timer-ink:#b4541a;
+  --font:"Onest",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg2)}
+body{font-family:var(--font);color:var(--ink);background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 420px);min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:22px 16px 110px;display:flex;flex-direction:column;gap:18px}
+.tag{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(10,132,255,.18)}
+h1{font-size:clamp(30px,8.6vw,40px);line-height:1.06;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--accent)}
+.timer{align-self:flex-start;display:flex;align-items:baseline;gap:10px;background:var(--timer-bg);color:var(--timer-ink);padding:10px 16px;border-radius:14px;font-size:15px;font-weight:600}
+.timer b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+/* плеер */
+.player{position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0d2240;box-shadow:0 14px 34px rgba(13,34,64,.22)}
+.player video,.player #yt,.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:#000}
+.soon{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#fff;font-size:15px;line-height:1.4;background:linear-gradient(135deg,#0A84FF,#0b3f7d)}
+.big-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.big-play svg{width:28px;height:28px;margin-left:4px;fill:var(--accent)}
+.player.playing .big-play{display:none}
+.ctrl{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(20,32,52,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;transition:opacity .3s}
+.player.playing.idle .ctrl{opacity:0}
+.ctrl button{background:none;border:0;color:#fff;cursor:pointer;display:grid;place-items:center;min-width:30px;height:30px;font:600 13px var(--font)}
+.ctrl svg{width:20px;height:20px;fill:#fff}
+.ctrl .tm{font-size:13px;font-variant-numeric:tabular-nums;opacity:.95;white-space:nowrap}
+.ctrl input[type=range]{flex:1;min-width:40px;accent-color:#fff;height:4px}
+.prog{display:flex;flex-direction:column;gap:6px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+.prog small{font-size:13px;color:var(--muted)}
+/* «позволит тебе» */
+.lead{font-size:21px;font-weight:700;line-height:1.25;margin-top:6px}
+.checks{display:flex;flex-direction:column;gap:12px}
+.check{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 18px 16px;font-size:17px;line-height:1.4;color:var(--muted)}
+.check b{color:var(--ink);font-weight:700}
+.check::before{content:"";width:34px;height:34px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 16.2 5.8 12.5l-1.3 1.3 5 5 10-10-1.3-1.3z' fill='%23fff'/%3E%3C/svg%3E") center/20px no-repeat}
+/* автор */
+.author{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.ava{flex:none;width:52px;height:52px;border-radius:50%;background:var(--accent) center/cover;color:#fff;display:grid;place-items:center;font-weight:800}
+.author b{display:block;font-size:16px}
+.author span{font-size:14px;color:var(--muted);line-height:1.35}
+/* оффер после досмотра */
+.offer{display:none;flex-direction:column;gap:12px;background:var(--card);border:2px solid var(--accent);border-radius:22px;padding:20px}
+body.open .offer{display:flex;animation:up .4s ease}
+.offer h2{font-size:22px;line-height:1.2}
+.offer p{font-size:16px;line-height:1.45;color:var(--muted)}
+.offer .word{color:var(--accent);font-weight:800}
+/* закрыто */
+.closed{display:none;flex-direction:column;gap:12px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 20px}
+.closed h2{font-size:22px}
+.closed p{color:var(--muted);line-height:1.45}
+body.expired .closed{display:flex}
+body.expired .player,body.expired .prog,body.expired .timer{display:none}
+/* кнопка снизу */
+.dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(247,250,255,0),var(--bg2) 40%);z-index:9}
+.btn{display:block;width:100%;max-width:528px;margin:0 auto;text-align:center;border:0;cursor:pointer;font:800 16px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;padding:19px 16px;border-radius:16px;background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(10,132,255,.35)}
+.btn:active{transform:scale(.98)}
+.dock .go{display:none} body.open .dock .go,body.expired .dock .go{display:block} body.open .dock .watch,body.expired .dock .watch{display:none}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.open .offer{animation:none}.bar span{transition:none}}
+.soon[hidden]{display:none}
