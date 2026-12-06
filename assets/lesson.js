@@ -13,11 +13,23 @@
 
   if (tg){ tg.ready(); tg.expand(); try{ tg.setHeaderColor("#0b3b8c"); tg.setBackgroundColor("#134fb0") }catch(e){} }
 
+  // владелец (Кирилл): урок открыт всегда. Сравниваем sha256 от Telegram id, сам id в коде не лежит
+  var owner = false;
+  try{
+    var me = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+    if (me && L.owner && window.crypto && crypto.subtle)
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(me.id))).then(function(buf){
+        var hex = Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0"+b.toString(16)).slice(-2) }).join("");
+        if (hex === L.owner){ owner = true; B.classList.remove("expired"); B.classList.add("owner");
+          var tm = document.querySelector(".timer"); if (tm) tm.style.display = "none" }
+      });
+  }catch(e){}
+
   // таймер доступа
   var end = st.first + (L.hours || 24) * 3600e3, tEl = document.getElementById("left");
   function tick(){
     var ms = end - Date.now();
-    if (ms <= 0){ B.classList.add("expired"); try{ vid && vid.pause() }catch(e){} return }
+    if (ms <= 0 && !owner){ B.classList.add("expired"); try{ vid && vid.pause() }catch(e){} return }
     var s = Math.floor(ms/1000), h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
     tEl.textContent = [h,m,x].map(function(n){ return (n<10?"0":"")+n }).join(":");
   }
